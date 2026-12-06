@@ -1,0 +1,6 @@
+# Local-only: regenerating prashant-ascii.svg from source-photo.png.
+# CI never installs these (see scripts/requirements.txt).
+rembg[cpu]==2.0.89
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pillow==13.0.0

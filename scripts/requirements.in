@@ -1,0 +1,5 @@
+# CI dependencies for the daily heatmap refresh. Compile the hash-locked
+# requirements.txt with:
+#   pip-compile --generate-hashes --strip-extras scripts/requirements.in -o scripts/requirements.txt
+requests==2.34.2
+beautifulsoup4==4.15.0
