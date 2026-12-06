@@ -1,0 +1,53 @@
+name: Update profile art
+
+# Refreshes the contribution heatmap daily from public, unauthenticated
+# contribution data. The ASCII portrait and info card are static and are only
+# regenerated locally.
+
+"on":
+  schedule:
+    - cron: "17 6 * * *"   # ~06:17 UTC every day
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch_contributions.py"
+      - "scripts/render_heatmap_svg.py"
+      - "scripts/requirements.txt"
+      - ".github/workflows/update-profile-art.yml"
+
+permissions: {}
+
+concurrency:
+  group: update-profile-art
+  cancel-in-progress: false
+
+jobs:
+  heatmap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_PROFILE_USER: prashant-dev83
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (hash-locked)
+        run: python -m pip install --require-hashes --only-binary :all: -r scripts/requirements.txt
+
+      - name: Scrape real contribution data (no auth needed)
+        run: python scripts/fetch_contributions.py
+
+      - name: Render animated contribution heatmap SVG
+        run: python scripts/render_heatmap_svg.py
+
+      - name: Commit updated heatmap
+        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        with:
+          commit_message: "chore: refresh contribution heatmap [skip ci]"
+          file_pattern: "data/contributions.json contrib-heatmap.svg"
