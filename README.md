@@ -1,7 +1,7 @@
 <!-- prashant-ascii.svg and info-card.svg are generated locally (scripts/make_ascii_svg.py,
      scripts/make_info_card.py). contrib-heatmap.svg is refreshed daily by
      .github/workflows/update-profile-art.yml from public contribution data.
-     projects-reel.mp4 + projects/cards are built by scripts/make_project_cards.py + ffmpeg. -->
+     projects/cards are built by scripts/make_project_cards.py. -->
 <div align="center">
 
 <code>prashant@github ~ $ ./contributions.sh</code>
@@ -18,14 +18,6 @@
 </table>
 
 <br>
-
-<code>prashant@github ~ $ ./projects.sh</code>
-
-</div>
-
-https://github.com/user-attachments/assets/83037f4f-be2d-4aff-b9b2-fdfd09cc382a
-
-<div align="center">
 
 <code>prashant@github ~ $ ./yext-workflow.sh</code>
 
