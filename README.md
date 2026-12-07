@@ -21,17 +21,19 @@
 
 <code>prashant@github ~ $ ./projects.sh</code>
 
-<video src="./projects-reel.mp4" width="860" controls autoplay muted loop playsinline>
-  <a href="./projects-reel.mp4">Watch project showcase reel</a>
-</video>
+</div>
 
-<br><br>
+https://github.com/user-attachments/assets/83037f4f-be2d-4aff-b9b2-fdfd09cc382a
+
+<div align="center">
 
 <code>prashant@github ~ $ ./yext-workflow.sh</code>
 
-<video src="./yext-workflow-brag.mp4" poster="./yext-workflow-brag.jpg" width="860" controls autoplay muted loop playsinline>
-  <a href="./yext-workflow-brag.mp4">Watch Yext workflow automation (24s)</a>
-</video>
+</div>
+
+https://github.com/user-attachments/assets/f4dad484-0364-4971-b32c-53a71a92994c
+
+<div align="center">
 
 <p>
   <sub>Fairplay Yext · n8n · Google Sheets → Drive → Cloudinary → Yext → Google &amp; Facebook</sub><br>
