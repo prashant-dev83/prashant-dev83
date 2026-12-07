@@ -29,18 +29,14 @@
 
 <code>prashant@github ~ $ ./yext-workflow.sh</code>
 
-<a href="./yext-workflow-brag.mp4">
-  <img src="./yext-workflow-brag.jpg" width="860" alt="Yext Workflow Automation — sheet row in, scheduled post out. Created by Autoany." />
-</a>
+<video src="./yext-workflow-brag.mp4" poster="./yext-workflow-brag.jpg" width="860" controls autoplay muted loop playsinline>
+  <a href="./yext-workflow-brag.mp4">Watch Yext workflow automation (24s)</a>
+</video>
 
 <p>
   <sub>Fairplay Yext · n8n · Google Sheets → Drive → Cloudinary → Yext → Google &amp; Facebook</sub><br>
   <b>Want this workflow?</b> Contact <b>Autoany</b> · created by Autoany
 </p>
-
-<video src="./yext-workflow-brag.mp4" width="860" controls muted playsinline>
-  <a href="./yext-workflow-brag.mp4">Watch Yext workflow automation (24s)</a>
-</video>
 
 <br><br>
 
