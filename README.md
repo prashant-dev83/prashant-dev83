@@ -35,13 +35,15 @@
 
 ### Web Portfolio
 
-<a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/">
-  <img src="./web-portfolio-showcase.webp" width="860" alt="Web Portfolio category showcase — click for Haris 1.0 and 2.0 films" />
-</a>
+<p>
+  <a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/">
+    <img src="./web-portfolio-category.webp" width="860" alt="Web Portfolio category — click to open Haris 1.0 and Haris 2.0 films" />
+  </a>
+</p>
 
 <p>
   <b>Web Portfolio</b> · Sites · case films · contact funnels<br>
-  <a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/"><sub>See complete project details →</sub></a>
+  <b><a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/">▶ See complete project details (Haris 1.0 + 2.0) →</a></b>
 </p>
 
 </div>
