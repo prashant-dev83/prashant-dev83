@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Haris Portfolio 1.0 · Web Portfolio</title>
+  <meta name="description" content="Haris Portfolio 1.0 — cinematic portfolio A to Z. Built by Autoany." />
+  <style>
+    :root { --bg:#0a0a0a; --line:#2a2a2a; --text:#f2efe8; --muted:#bdb8ae; --acc:#3dff8a; --cyan:#7dd3fc; }
+    *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55}
+    body{min-height:100vh;background:radial-gradient(900px 420px at 80% -10%,rgba(61,255,138,.12),transparent 60%),var(--bg)}
+    .wrap{width:min(920px,calc(100% - 32px));margin:0 auto;padding:28px 0 64px}
+    .crumb{color:var(--muted);font-size:13px;margin-bottom:18px}.crumb a{color:var(--cyan);text-decoration:none}
+    .kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:10px}
+    .kicker i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+    h1{font-size:clamp(28px,5vw,40px);margin:0 0 12px;letter-spacing:-.03em}
+    .lede{color:var(--muted);max-width:60ch;margin:0 0 22px}
+    .video-shell{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    video{display:block;width:100%;height:auto}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px}
+    .chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
+    .chip strong{color:var(--text)}
+    section{border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;background:rgba(18,18,18,.75)}
+    section h2{margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    ol{margin:0;padding-left:18px} ol li{margin:0 0 8px} ol li::marker{color:var(--acc);font-weight:700}
+    .cta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+    .cta a{display:inline-flex;background:linear-gradient(135deg,#2fd875,#3dff8a);color:#04140a;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 18px}
+    footer{margin-top:22px;font-size:12px;color:#6d746c} footer a{color:var(--cyan);text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="crumb">
+      <a href="https://github.com/prashant-dev83">← profile</a> ·
+      <a href="../">web portfolio</a> · Haris 1.0
+    </div>
+    <div class="kicker"><i></i> web portfolio project</div>
+    <h1>Haris Portfolio 1.0</h1>
+    <p class="lede">Cinematic portfolio for Muhammad Haris — hero, eight project films, case file, reviews, and Let’s talk. Built by Autoany.</p>
+    <div class="video-shell">
+      <video controls playsinline preload="metadata" poster="../assets/haris-1.jpg" src="../assets/haris-1.mp4"></video>
+    </div>
+    <div class="meta">
+      <div class="chip"><strong>Client</strong> · Muhammad Haris</div>
+      <div class="chip"><strong>Version</strong> · 1.0</div>
+      <div class="chip"><strong>Built by</strong> · Autoany</div>
+    </div>
+    <section>
+      <h2>What’s on screen</h2>
+      <ol>
+        <li>Hero — Automate your operations</li>
+        <li>Eight project films with letterbox cuts</li>
+        <li>Case-file board + reviews reel</li>
+        <li>Let’s talk finale</li>
+      </ol>
+    </section>
+    <section class="cta">
+      <div>
+        <strong>Want a portfolio like this?</strong><br>
+        <span style="color:var(--muted);font-size:13px">Contact Autoany</span>
+      </div>
+      <a href="mailto:hello@autoany.io">hello@autoany.io</a>
+    </section>
+    <footer><a href="../">← Back to both portfolio films</a></footer>
+  </main>
+</body>
+</html>
