@@ -1,14 +1,13 @@
-<!-- Cards from scripts/render_readme_cards.py; portrait from make_static_portrait.py.
-     Fixed widths 370 + 490 = 860 so both terminal panels share the same rendered height. -->
+<!-- Cards from scripts/render_readme_cards.py; portrait from make_static_portrait.py -->
 <div align="center">
 
 <table>
   <tr>
-    <td valign="top">
-      <img src="./cards/portrait.svg" width="370" alt="ASCII portrait of Prashant Tilwani" />
+    <td valign="top" width="48%">
+      <img src="./cards/portrait.svg" width="100%" alt="ASCII portrait of Prashant Tilwani" />
     </td>
-    <td valign="top">
-      <img src="./info-card.svg" width="490" alt="Prashant Tilwani: AI Automation Expert and Full-Stack Software Developer at Autoanyio" />
+    <td valign="top" width="52%">
+      <img src="./info-card.svg" width="100%" alt="Prashant Tilwani: AI Automation Expert and Full-Stack Software Developer at Autoanyio" />
     </td>
   </tr>
 </table>
