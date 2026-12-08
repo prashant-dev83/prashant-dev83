@@ -36,7 +36,7 @@
 ### Web Portfolio
 
 <a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/">
-  <img src="./web-portfolio-brag.webp" width="860" alt="Web Portfolio category showcase — click to open Haris 1.0 and Haris 2.0 films" />
+  <img src="./web-portfolio-proof.webp" width="860" alt="Web Portfolio category showcase — Proof: Haris Portfolio 1.0 — click for both films" />
 </a>
 
 <p>
