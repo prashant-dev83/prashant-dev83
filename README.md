@@ -31,4 +31,17 @@
   <a href="https://prashant-dev83.github.io/prashant-dev83/n8n/"><sub>See complete project details →</sub></a>
 </p>
 
+<br>
+
+### Web Portfolio
+
+<a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/">
+  <img src="./web-portfolio-showcase.webp" width="860" alt="Web Portfolio category showcase — click for complete Haris Portfolio 1.0 details" />
+</a>
+
+<p>
+  <b>Web Portfolio</b> · Sites · case films · contact funnels<br>
+  <a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/"><sub>See complete project details →</sub></a>
+</p>
+
 </div>
