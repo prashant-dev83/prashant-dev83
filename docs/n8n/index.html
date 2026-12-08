@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yext Post Scheduling · n8n · Prashant Tilwani</title>
+  <meta name="description" content="n8n workflows that turn one Google Sheet row into scheduled Google Business Profile and Facebook posts in Yext. Built by Autoany." />
+  <meta property="og:title" content="Yext Post Scheduling · n8n" />
+  <meta property="og:description" content="Sheet row in. Scheduled post out. Google Sheets → n8n → Drive → Cloudinary → Yext." />
+  <meta property="og:image" content="./assets/yext-workflow.jpg" />
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --panel: #11151f;
+      --line: #243044;
+      --text: #e8edf5;
+      --muted: #9aa6b8;
+      --coral: #ea4b71;
+      --coral-soft: #ff6b8f;
+      --green: #39d353;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+    body {
+      font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(234, 75, 113, 0.18), transparent 60%),
+        radial-gradient(700px 360px at 10% 20%, rgba(52, 72, 197, 0.16), transparent 55%),
+        var(--bg);
+    }
+    .wrap { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
+    .crumb { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .crumb a { color: var(--cyan); text-decoration: none; }
+    .crumb a:hover { text-decoration: underline; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--coral-soft); font-weight: 700; margin-bottom: 10px;
+    }
+    .kicker i {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--coral);
+      box-shadow: 0 0 0 4px rgba(234, 75, 113, 0.18);
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 42px); line-height: 1.08;
+      letter-spacing: -0.035em; margin: 0 0 12px; font-weight: 800;
+    }
+    h1 span { color: var(--coral-soft); }
+    .lede { color: var(--muted); font-size: 17px; max-width: 58ch; margin: 0 0 22px; }
+    .video-shell {
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      background: #000; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    video { display: block; width: 100%; height: auto; background: #000; }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 28px;
+    }
+    .chip {
+      border: 1px solid var(--line); background: rgba(17, 21, 31, 0.9);
+      color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 13px;
+    }
+    .chip strong { color: var(--text); font-weight: 600; }
+    section {
+      border: 1px solid var(--line); background: rgba(17, 21, 31, 0.72);
+      border-radius: 16px; padding: 22px 22px 18px; margin-bottom: 16px;
+    }
+    section h2 {
+      margin: 0 0 12px; font-size: 13px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); font-weight: 700;
+    }
+    .pipeline {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .pipeline b {
+      background: #161b27; border: 1px solid var(--line); color: var(--text);
+      border-radius: 8px; padding: 8px 10px; font-weight: 600;
+    }
+    .pipeline b.on { border-color: rgba(234, 75, 113, 0.55); color: var(--coral-soft); }
+    .pipeline span { color: var(--muted); }
+    ol { margin: 0; padding-left: 18px; color: var(--text); }
+    ol li { margin: 0 0 10px; padding-left: 4px; }
+    ol li::marker { color: var(--coral-soft); font-weight: 700; }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    p { margin: 0 0 10px; color: var(--muted); }
+    .cta {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between;
+    }
+    .cta a.btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--coral), #ff6b8f);
+      color: #fff; text-decoration: none; font-weight: 700;
+      border-radius: 999px; padding: 12px 18px; font-size: 14px;
+    }
+    .cta a.btn:hover { filter: brightness(1.05); }
+    .cta .note { color: var(--muted); font-size: 13px; }
+    footer { margin-top: 22px; color: #6d7a8f; font-size: 12px; }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="crumb">
+      <a href="https://github.com/prashant-dev83">← prashant-dev83</a>
+      · n8n · Yext Post Scheduling
+    </div>
+
+    <div class="kicker"><i></i> n8n project</div>
+    <h1>Yext Post Scheduling <span>(n8n)</span></h1>
+    <p class="lede">
+      Two n8n workflows turn one Google Sheet row into a scheduled Google Business Profile
+      + Facebook post in Yext. Sheet row in. Scheduled post out.
+    </p>
+
+    <div class="video-shell">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="./assets/yext-workflow.jpg"
+        src="./assets/yext-workflow.mp4"
+      >
+        Your browser does not support video playback.
+      </video>
+    </div>
+
+    <div class="meta">
+      <div class="chip"><strong>Client work</strong> · Fairplay Yext</div>
+      <div class="chip"><strong>Stack</strong> · n8n</div>
+      <div class="chip"><strong>Built by</strong> · Autoany</div>
+    </div>
+
+    <section>
+      <h2>Pipeline</h2>
+      <div class="pipeline" aria-label="Automation pipeline">
+        <b>Google Sheets</b><span>→</span>
+        <b class="on">n8n</b><span>→</span>
+        <b>Drive</b><span>→</span>
+        <b>Cloudinary</b><span>→</span>
+        <b>Yext</b><span>→</span>
+        <b>Google &amp; Facebook</b>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section>
+        <h2>What it does</h2>
+        <ol>
+          <li>Reads the planning sheet (<code>Casino</code>, <code>Actie</code>, <code>Datum</code>) and parses Dutch date phrases.</li>
+          <li>Finds the promo photo in Drive across filename variants.</li>
+          <li>Uploads to Cloudinary, probes contrast, stamps the date banner.</li>
+          <li>Writes <code>status: klaar</code>, then POSTs each network to Yext with <code>postDate</code> at 19:00 Amsterdam, two days before the event — no cron; Yext holds the schedule.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Why it matters</h2>
+        <p>Built for ops and marketing teams that already plan casino promos in a spreadsheet.</p>
+        <p>It understands how the team actually writes dates (<code>elke vrijdag</code>, <code>okt</code>, <code>VR 12 JUNI | 21:00-01:00</code>), not a sanitized date picker fantasy.</p>
+        <p><strong style="color:var(--text)">Punchline:</strong> type one row → dated, captioned posts queued for two networks.</p>
+      </section>
+    </div>
+
+    <section class="cta">
+      <div>
+        <p style="color:var(--text); margin-bottom:4px;"><strong>Want this workflow?</strong></p>
+        <div class="note">Contact Autoany · created by Autoany</div>
+      </div>
+      <a class="btn" href="mailto:hello@autoany.io">hello@autoany.io</a>
+    </section>
+
+    <footer>
+      Profile home:
+      <a href="https://github.com/prashant-dev83">github.com/prashant-dev83</a>
+    </footer>
+  </main>
+</body>
+</html>

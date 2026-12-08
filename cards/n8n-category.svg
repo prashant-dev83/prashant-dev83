@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="220" viewBox="0 0 860 220" role="img" aria-label="n8n category">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11151f"/>
+      <stop offset="1" stop-color="#0a0d14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="20%" r="55%">
+      <stop offset="0" stop-color="#ea4b71" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ea4b71" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="860" height="220" rx="16" fill="url(#bg)"/>
+  <rect width="860" height="220" rx="16" fill="url(#glow)"/>
+  <rect x=".5" y=".5" width="859" height="219" rx="16" fill="none" stroke="#30363d"/>
+  <circle cx="48" cy="48" r="8" fill="#ea4b71"/>
+  <text x="70" y="54" fill="#ff6b8f" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing=".16em">CATEGORY</text>
+  <text x="48" y="118" fill="#e8edf5" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="56" font-weight="800" letter-spacing="-.04em">n8n</text>
+  <text x="48" y="158" fill="#9aa6b8" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18">Agents · workflows · ops</text>
+  <text x="48" y="192" fill="#22d3ee" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="600">Open complete project details →</text>
+</svg>
