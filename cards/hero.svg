@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250" role="img" aria-label="Prashant Tilwani"><defs><style>@keyframes pulse{from{opacity:.45}to{opacity:1}}.dot{animation:pulse 1.4s ease-in-out infinite alternate}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></defs><rect width="860" height="250" rx="14" fill="#0d1117"/><rect x=".5" y=".5" width="859" height="249" rx="14" fill="none" stroke="#30363d"/>
-<text x="40" y="48" fill="#7d8590" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing=".16em">PRASHANT @ GITHUB</text>
-<text x="40" y="112" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="48" font-weight="800" letter-spacing="-.035em">Prashant <tspan fill="#22d3ee">Tilwani</tspan></text>
-<text x="40" y="152" fill="#c9d1d9" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17">AI Automation Expert &amp; Full-Stack Software Developer</text>
-<text x="40" y="182" fill="#7d8590" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15">Building n8n pipelines, agents, and shipped web apps.</text>
-<circle class="dot" cx="48" cy="218" r="4.5" fill="#39d353"/>
-<text x="64" y="223" fill="#7d8590" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14">Full-stack automation · Autoanyio</text>
-</svg>
