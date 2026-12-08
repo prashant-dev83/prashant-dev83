@@ -36,12 +36,12 @@
 ### Web Portfolio
 
 <a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/">
-  <img src="./web-portfolio-category-v3.webp" width="860" alt="Web Portfolio category film — click to open Haris 1.0 and Haris 2.0 boxes" />
+  <img src="./web-portfolio-brag.webp" width="860" alt="Web Portfolio category showcase — click to open Haris 1.0 and Haris 2.0 films" />
 </a>
 
 <p>
   <b>Web Portfolio</b> · Sites · case films · contact funnels<br>
-  <b><a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/">▶ Open →</a></b>
+  <a href="https://prashant-dev83.github.io/prashant-dev83/web-portfolio/"><sub>See complete project details →</sub></a>
 </p>
 
 </div>
