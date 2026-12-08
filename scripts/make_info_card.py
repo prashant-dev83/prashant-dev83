@@ -73,7 +73,9 @@ def build_lines():
 def render():
     rows = build_lines()
     css = (
-        ".l { opacity: 1; } "
+        "@keyframes in { 0% { opacity: 0; transform: translateX(-6px); } "
+        "100% { opacity: 1; transform: translateX(0); } } "
+        f".l {{ opacity: 0; animation: in {FADE}s ease-out both; }} "
         "@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } } "
         ".cur { animation: blink 1s step-end infinite; } "
         "@media (prefers-reduced-motion: reduce) { .l { opacity: 1; animation: none; } .cur { animation: none; } }"
