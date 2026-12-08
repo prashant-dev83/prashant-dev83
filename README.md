@@ -23,7 +23,7 @@
 ### n8n
 
 <a href="https://prashant-dev83.github.io/prashant-dev83/n8n/">
-  <img src="./yext-workflow-brag.webp" width="860" alt="n8n category showcase — click for complete Yext workflow project details" />
+  <img src="./n8n-showcase.webp" width="860" alt="n8n category showcase — click for complete Yext workflow project details" />
 </a>
 
 <p>
