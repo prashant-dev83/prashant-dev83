@@ -118,8 +118,7 @@ def render_hero() -> str:
 <text class="a" style="animation-delay:{T_HERO:.2f}s" x="40" y="48" fill="{MUTED}"
   font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".16em">PRASHANT @ GITHUB</text>
 <text class="a" style="animation-delay:{T_HERO+0.12:.2f}s" x="40" y="112" fill="{TEXT}"
-  font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-.035em">Prashant
-  <tspan fill="{CYAN}">Tilwani</tspan></text>
+  font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-.035em">Prashant <tspan fill="{CYAN}">Tilwani</tspan></text>
 <text class="a" style="animation-delay:{T_HERO+0.28:.2f}s" x="40" y="152" fill="{INK}"
   font-family="{SANS}" font-size="17">AI Automation Expert &amp; Full-Stack Software Developer</text>
 <text class="a" style="animation-delay:{T_HERO+0.4:.2f}s" x="40" y="182" fill="{MUTED}"
