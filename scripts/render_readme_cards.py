@@ -2,10 +2,10 @@
 """
 Render animated SVG cards for the GitHub profile README.
 
-Reads data/contributions.json and writes cards/*.svg:
+Reads data/contributions.json → cards/*.svg
   hero, graph, activity, tile-automate, tile-build, tile-ship, repos
 
-STATIC=1 shows final frames (no entrance animation) for screenshots.
+STATIC=1 freezes every card at its end state (for screenshots).
 
   python scripts/render_readme_cards.py
   STATIC=1 python scripts/render_readme_cards.py
@@ -16,44 +16,26 @@ import datetime
 import html
 import json
 import os
-import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 DATA = os.path.join(ROOT, "data", "contributions.json")
 OUT = os.path.join(ROOT, "cards")
-ASCII = os.path.join(ROOT, "prashant-ascii.svg")
-STATIC = os.environ.get("STATIC", "").strip() in ("1", "true", "yes")
+STATIC = os.environ.get("STATIC", "").strip().lower() in ("1", "true", "yes")
 
-# Prashant GitHub identity (not the AutoAny marketing site)
-BG = "#0d1117"
-BG2 = "#111722"
-FRAME = "#30363d"
-TEXT = "#e6edf3"
-MUTED = "#7d8590"
-CYAN = "#22d3ee"
-GREEN = "#39d353"
-INK = "#c9d1d9"
-
-# Brand graph palette (cyan ramp instead of GitHub green)
+BG, BG2, FRAME = "#0d1117", "#111722", "#30363d"
+TEXT, MUTED, INK = "#e6edf3", "#7d8590", "#c9d1d9"
+CYAN, GREEN, BLUE = "#22d3ee", "#39d353", "#58a6ff"
 GRAPH = ["#161b22", "#0a3a44", "#0e6e7e", "#1494a8", CYAN]
 
-SANS = "ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SANS = "ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
-# Stagger offsets so the README plays top → bottom
-T_HERO = 0.0
-T_GRAPH = 1.4
-T_ACTIVITY = 2.6
-T_TILES = 3.6
-T_REPOS = 4.8
+# Stagger so the page reads top → bottom
+T_HERO, T_GRAPH, T_ACTIVITY, T_TILES, T_REPOS = 0.0, 0.8, 1.6, 2.4, 3.4
 
 
-def esc(s: str) -> str:
-    return html.escape(str(s), quote=True)
-
-
-def esc_text(s: str) -> str:
+def esc_text(s: object) -> str:
     return html.escape(str(s), quote=False)
 
 
@@ -65,16 +47,18 @@ def write(name: str, svg: str) -> None:
     print("wrote", path)
 
 
-def motion_css(rules: str) -> str:
+def css(block: str) -> str:
+    """Animations that end visible. STATIC / reduced-motion → final frame only."""
     if STATIC:
         return (
-            "* { animation: none !important; } "
-            ".in, .cell, .bar, .tile, .row, .line, .shine { opacity: 1 !important; transform: none !important; } "
+            "*{animation:none!important}"
+            ".a,.cell,.bar,.tile,.row{opacity:1!important;transform:none!important}"
         )
-    return rules + (
-        " @media (prefers-reduced-motion: reduce) { "
-        "* { animation: none !important; } "
-        ".in, .cell, .bar, .tile, .row, .line, .shine { opacity: 1 !important; transform: none !important; } }"
+    return (
+        block
+        + "@media (prefers-reduced-motion:reduce){"
+        "*{animation:none!important}"
+        ".a,.cell,.bar,.tile,.row{opacity:1!important;transform:none!important}}"
     )
 
 
@@ -83,31 +67,8 @@ def load_data() -> dict:
         return json.load(f)
 
 
-def extract_ascii_rows(limit: int = 48) -> list[str]:
-    """Pull printable ASCII portrait rows from the existing SVG."""
-    if not os.path.isfile(ASCII):
-        return ["(portrait missing)"]
-    raw = open(ASCII, encoding="utf-8").read()
-    rows = re.findall(
-        r'<text xml:space="preserve"[^>]*>(.*?)</text>',
-        raw,
-    )
-    # Drop empty / sparse rows at edges; keep middle character of portrait
-    cleaned = []
-    for r in rows:
-        t = html.unescape(r)
-        if t.strip():
-            cleaned.append(t.rstrip())
-    if len(cleaned) > limit:
-        # center crop
-        start = max(0, (len(cleaned) - limit) // 2)
-        cleaned = cleaned[start : start + limit]
-    return cleaned or ["Prashant"]
-
-
 def build_grid(days: list[dict]) -> list[list]:
-    grid = []
-    col = []
+    grid, col = [], []
     for d in days:
         date = datetime.date.fromisoformat(d["date"])
         weekday = (date.weekday() + 1) % 7
@@ -130,266 +91,203 @@ def fmt_date(iso: str | None) -> str:
     return f"{d.strftime('%b')} {d.day}, {d.year}"
 
 
+def card_shell(w: int, h: int, label: str, style: str, body: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label, True)}">'
+        f"<defs><style>{style}</style></defs>"
+        f'<rect width="{w}" height="{h}" rx="14" fill="{BG}"/>'
+        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="none" stroke="{FRAME}"/>'
+        f"{body}</svg>"
+    )
+
+
 # ─── cards ───────────────────────────────────────────────────────────────────
 
 def render_hero() -> str:
-    rows = extract_ascii_rows(42)
-    W, H = 860, 360
-    left_w = 460
-    css = motion_css(
-        f"@keyframes rise {{ from {{ opacity:0; transform:translateY(14px); }} "
-        f"to {{ opacity:1; transform:translateY(0); }} }} "
-        f"@keyframes fade {{ from {{ opacity:0; }} to {{ opacity:1; }} }} "
-        f".line {{ opacity:0; animation:rise .55s cubic-bezier(.2,.8,.2,1) both; }} "
-        f".row {{ opacity:0; animation:fade .25s ease both; }} "
-        f".dot {{ animation:fade 1.2s ease-in-out infinite alternate; }} "
-        f"@keyframes sweep {{ from {{ transform:translateX(-120%); }} to {{ transform:translateX(220%); }} }} "
-        f".shine {{ animation:sweep 3.2s ease-in-out {T_HERO + 2.2:.1f}s infinite; }}"
+    # Text-only hero. Portrait stays the proven prashant-ascii.svg in README.
+    W, H = 860, 250
+    style = css(
+        "@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}"
+        f".a{{opacity:0;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}}"
+        "@keyframes pulse{from{opacity:.35}to{opacity:1}}"
+        f".dot{{animation:pulse 1.4s ease-in-out infinite alternate}}"
+        # SMIL-free shine via moving gradient stop is flaky; use a soft underline instead
     )
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-        f'aria-label="Prashant Tilwani — AI Automation Expert and Full-Stack Software Developer">',
-        f"<defs><style>{css}</style>",
-        f'<linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{CYAN}" stop-opacity="0"/>'
-        f'<stop offset=".5" stop-color="{CYAN}" stop-opacity=".85"/>'
-        f'<stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient>',
-        f'<clipPath id="nameClip"><rect x="28" y="88" width="400" height="70"/></clipPath>',
-        "</defs>",
-        f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>',
-        f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{FRAME}"/>',
-        # left copy
-        f'<text class="line" style="animation-delay:{T_HERO:.2f}s" x="32" y="48" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="13" font-weight="600" letter-spacing="0.14em">PRASHANT @ GITHUB</text>',
-        f'<text class="line" style="animation-delay:{T_HERO+0.15:.2f}s" x="32" y="118" fill="{TEXT}" '
-        f'font-family="{SANS}" font-size="44" font-weight="800" letter-spacing="-0.03em">Prashant</text>',
-        f'<g clip-path="url(#nameClip)">'
-        f'<text class="line" style="animation-delay:{T_HERO+0.28:.2f}s" x="32" y="168" fill="{CYAN}" '
-        f'font-family="{SANS}" font-size="44" font-weight="800" letter-spacing="-0.03em">Tilwani</text>'
-        f'<rect class="shine" x="32" y="130" width="90" height="50" fill="url(#shineGrad)" opacity=".55"/>'
-        f"</g>",
-        f'<text class="line" style="animation-delay:{T_HERO+0.45:.2f}s" x="32" y="214" fill="{INK}" '
-        f'font-family="{SANS}" font-size="16">'
-        f"AI Automation Expert &amp; Full-Stack Software Developer</text>",
-        f'<text class="line" style="animation-delay:{T_HERO+0.55:.2f}s" x="32" y="242" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="14">Building n8n pipelines, agents, and shipped web apps.</text>',
-        f'<circle class="dot" cx="40" cy="286" r="4" fill="{GREEN}"/>',
-        f'<text class="line" style="animation-delay:{T_HERO+0.7:.2f}s" x="54" y="291" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="13">Full-stack automation · Autoanyio</text>',
-    ]
-    # ascii portrait panel
-    px, py = left_w + 20, 28
-    pw, ph = W - px - 28, H - 56
-    parts.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="{BG2}" stroke="{FRAME}"/>')
-    fs = 7.2
-    lh = 7.6
-    # scale rows to fit
-    max_chars = max((len(r) for r in rows), default=1)
-    usable_w = pw - 16
-    # show every other row if needed
-    step = 1 if len(rows) * lh < ph - 20 else 2
-    shown = rows[::step][: int((ph - 24) / lh)]
-    for i, row in enumerate(shown):
-        delay = T_HERO + 0.35 + i * 0.018
-        y = py + 18 + i * lh
-        # trim to panel width ~ roughly
-        clip = row[: max(20, int(max_chars * 0.55))]
-        parts.append(
-            f'<text class="row" style="animation-delay:{delay:.3f}s" xml:space="preserve" '
-            f'x="{px + 8}" y="{y}" fill="{INK}" font-family="{MONO}" font-size="{fs}">'
-            f"{esc_text(clip)}</text>"
-        )
-    parts.append("</svg>")
-    return "\n".join(parts)
+    body = f"""
+<text class="a" style="animation-delay:{T_HERO:.2f}s" x="40" y="48" fill="{MUTED}"
+  font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".16em">PRASHANT @ GITHUB</text>
+<text class="a" style="animation-delay:{T_HERO+0.12:.2f}s" x="40" y="112" fill="{TEXT}"
+  font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-.035em">Prashant
+  <tspan fill="{CYAN}">Tilwani</tspan></text>
+<text class="a" style="animation-delay:{T_HERO+0.28:.2f}s" x="40" y="152" fill="{INK}"
+  font-family="{SANS}" font-size="17">AI Automation Expert &amp; Full-Stack Software Developer</text>
+<text class="a" style="animation-delay:{T_HERO+0.4:.2f}s" x="40" y="182" fill="{MUTED}"
+  font-family="{SANS}" font-size="15">Building n8n pipelines, agents, and shipped web apps.</text>
+<circle class="dot" cx="48" cy="218" r="4.5" fill="{GREEN}"/>
+<text class="a" style="animation-delay:{T_HERO+0.52:.2f}s" x="64" y="223" fill="{MUTED}"
+  font-family="{SANS}" font-size="14">Full-stack automation · Autoanyio</text>
+"""
+    return card_shell(W, H, "Prashant Tilwani", style, body)
 
 
 def render_graph(data: dict) -> str:
     grid = build_grid(data["days"])
-    CELL, GAP = 11, 3
+    W, H = 860, 180
+    CELL, GAP = 10, 3
     STEP = CELL + GAP
-    PAD_L, PAD_T, PAD_R, PAD_B = 36, 48, 20, 28
-    n_cols = len(grid)
-    art_w = n_cols * STEP
+    art_w = len(grid) * STEP
     art_h = 7 * STEP
-    W = PAD_L + art_w + PAD_R
-    H = PAD_T + art_h + PAD_B + 8
-    css = motion_css(
-        f"@keyframes pop {{ from {{ opacity:0; transform:translateY(-5px); }} "
-        f"to {{ opacity:1; transform:translateY(0); }} }} "
-        f".cell {{ opacity:0; animation:pop .35s cubic-bezier(.2,.8,.2,1) both; }} "
-        f".in {{ opacity:0; animation:pop .5s ease both; }}"
+    # Center the grid inside a fixed 860 card
+    PAD_L = max(40, int((W - art_w) / 2))
+    PAD_T = 52
+    style = css(
+        "@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}"
+        f".cell{{opacity:0;animation:pop .32s cubic-bezier(.2,.8,.2,1) both}}"
+        f".a{{opacity:0;animation:pop .45s ease both}}"
     )
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="Contribution graph">',
-        f"<defs><style>{css}</style></defs>",
-        f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>',
-        f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{FRAME}"/>',
-        f'<text class="in" style="animation-delay:{T_GRAPH:.2f}s" x="20" y="28" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="13" font-weight="600" letter-spacing="0.12em">CONTRIBUTIONS</text>',
-        f'<text class="in" style="animation-delay:{T_GRAPH+0.1:.2f}s" x="{W-20}" y="28" fill="{CYAN}" '
-        f'font-family="{SANS}" font-size="13" text-anchor="end">{data["total_contributions"]} in the last year</text>',
+        f'<text class="a" style="animation-delay:{T_GRAPH:.2f}s" x="40" y="30" fill="{MUTED}" '
+        f'font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".14em">CONTRIBUTIONS</text>',
+        f'<text class="a" style="animation-delay:{T_GRAPH+0.08:.2f}s" x="{W-40}" y="30" fill="{CYAN}" '
+        f'font-family="{SANS}" font-size="13" text-anchor="end">'
+        f'{data["total_contributions"]} in the last year</text>',
     ]
-    days = ["", "Mon", "", "Wed", "", "Fri", ""]
-    for ri, lab in enumerate(days):
+    for ri, lab in enumerate(["", "Mon", "", "Wed", "", "Fri", ""]):
         if not lab:
             continue
         parts.append(
-            f'<text x="8" y="{PAD_T + ri * STEP + CELL - 1}" fill="{MUTED}" '
+            f'<text x="{PAD_L - 28}" y="{PAD_T + ri * STEP + CELL - 1}" fill="{MUTED}" '
             f'font-family="{MONO}" font-size="9">{lab}</text>'
         )
     for ci, column in enumerate(grid):
         for ri, cell in enumerate(column):
             if cell is None:
                 continue
-            _date, _count, level = cell
+            _d, _c, level = cell
             x = PAD_L + ci * STEP
             y = PAD_T + ri * STEP
-            delay = T_GRAPH + 0.2 + ci * 0.012 + ri * 0.008
+            delay = T_GRAPH + 0.15 + ci * 0.01 + ri * 0.006
             parts.append(
                 f'<rect class="cell" style="animation-delay:{delay:.3f}s" x="{x}" y="{y}" '
                 f'width="{CELL}" height="{CELL}" rx="2" fill="{GRAPH[level]}"/>'
             )
-    parts.append("</svg>")
-    return "\n".join(parts)
+    # legend
+    lx = W - 40 - 5 * (CELL + 3) - 70
+    ly = H - 22
+    parts.append(
+        f'<text x="{lx}" y="{ly + CELL - 1}" fill="{MUTED}" font-family="{SANS}" font-size="10">Less</text>'
+    )
+    for i, c in enumerate(GRAPH):
+        parts.append(
+            f'<rect x="{lx + 32 + i * (CELL + 3)}" y="{ly}" width="{CELL}" height="{CELL}" rx="2" fill="{c}"/>'
+        )
+    parts.append(
+        f'<text x="{lx + 32 + 5 * (CELL + 3) + 6}" y="{ly + CELL - 1}" fill="{MUTED}" '
+        f'font-family="{SANS}" font-size="10">More</text>'
+    )
+    return card_shell(W, H, "Contribution graph", style, "\n".join(parts))
 
 
 def render_activity(data: dict) -> str:
     months = data.get("monthly") or []
     totals = [int(m.get("total", 0)) for m in months]
-    max_t = max(totals) if totals else 1
-    best_i = totals.index(max_t) if totals else 0
+    max_t = max(totals) if any(totals) else 1
+    best_i = max(range(len(totals)), key=lambda i: totals[i]) if totals else 0
     streak = data.get("current_streak") or {}
     longest = data.get("longest_streak") or {}
     best = data.get("best_day") or {}
-    W, H = 860, 220
-    chart_x, chart_y = 28, 56
-    chart_w, chart_h = 520, 120
+
+    W, H = 860, 210
+    chart_x, chart_y, chart_w, chart_h = 40, 50, 500, 110
     n = max(1, len(months))
-    gap = 6
+    gap = 7
     bar_w = (chart_w - gap * (n - 1)) / n
-    css = motion_css(
-        f"@keyframes grow {{ from {{ transform:scaleY(0); }} to {{ transform:scaleY(1); }} }} "
-        f"@keyframes rise {{ from {{ opacity:0; transform:translateY(10px); }} "
-        f"to {{ opacity:1; transform:translateY(0); }} }} "
-        f".bar {{ transform-box:fill-box; transform-origin:bottom; "
-        f"transform:scaleY(0); animation:grow .55s cubic-bezier(.2,.8,.2,1) both; }} "
-        f".in {{ opacity:0; animation:rise .45s ease both; }}"
+    style = css(
+        "@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
+        "@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}"
+        ".bar{transform-box:fill-box;transform-origin:bottom;"
+        f"transform:scaleY(0);animation:grow .55s cubic-bezier(.2,.8,.2,1) both}}"
+        f".a{{opacity:0;animation:rise .4s ease both}}"
     )
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="Monthly contributions and streak">',
-        f"<defs><style>{css}</style></defs>",
-        f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>',
-        f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{FRAME}"/>',
-        f'<text class="in" style="animation-delay:{T_ACTIVITY:.2f}s" x="28" y="32" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="13" font-weight="600" letter-spacing="0.12em">MONTHLY</text>',
+        f'<text class="a" style="animation-delay:{T_ACTIVITY:.2f}s" x="40" y="30" fill="{MUTED}" '
+        f'font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".14em">MONTHLY</text>',
+        # baseline
+        f'<line x1="{chart_x}" y1="{chart_y + chart_h}" x2="{chart_x + chart_w}" '
+        f'y2="{chart_y + chart_h}" stroke="{FRAME}" stroke-width="1"/>',
     ]
     for i, m in enumerate(months):
-        total = int(m.get("total", 0))
-        h = 4 if max_t == 0 else max(4, (total / max_t) * chart_h)
+        total = totals[i]
+        h = 6 if max_t == 0 else max(6, (total / max_t) * chart_h)
         x = chart_x + i * (bar_w + gap)
         y = chart_y + chart_h - h
         fill = CYAN if i == best_i and total > 0 else "#21262d"
-        delay = T_ACTIVITY + 0.15 + i * 0.05
+        delay = T_ACTIVITY + 0.12 + i * 0.04
         parts.append(
             f'<rect class="bar" style="animation-delay:{delay:.2f}s" x="{x:.1f}" y="{y:.1f}" '
             f'width="{bar_w:.1f}" height="{h:.1f}" rx="3" fill="{fill}"/>'
         )
-        label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")[0]
+        label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
+        # show first letter only to avoid clutter
         parts.append(
             f'<text x="{x + bar_w/2:.1f}" y="{chart_y + chart_h + 16}" fill="{MUTED}" '
-            f'font-family="{MONO}" font-size="10" text-anchor="middle">{label}</text>'
+            f'font-family="{MONO}" font-size="9" text-anchor="middle">{label[0]}</text>'
         )
         if i == best_i and total > 0:
             parts.append(
-                f'<text class="in" style="animation-delay:{T_ACTIVITY + 0.9:.2f}s" '
+                f'<text class="a" style="animation-delay:{T_ACTIVITY + 0.85:.2f}s" '
                 f'x="{x + bar_w/2:.1f}" y="{y - 8}" fill="{CYAN}" font-family="{SANS}" '
-                f'font-size="12" font-weight="700" text-anchor="middle">{total}</text>'
+                f'font-size="13" font-weight="700" text-anchor="middle">{total}</text>'
             )
-    # stats panel
-    sx = 580
+
     stats = [
         ("Streak", f"{streak.get('length', 0)} day"),
         ("Longest", f"{longest.get('length', 0)} day"),
         ("Active days", str(data.get("active_days", 0))),
-        ("Busiest", f"{best.get('count', 0)} on {fmt_date(best.get('date'))}"),
+        ("Busiest", f"{best.get('count', 0)} · {fmt_date(best.get('date'))}"),
     ]
+    sx = 580
     for i, (k, v) in enumerate(stats):
-        yy = 58 + i * 36
+        yy = 56 + i * 36
         parts.append(
-            f'<text class="in" style="animation-delay:{T_ACTIVITY + 0.3 + i*0.08:.2f}s" '
+            f'<text class="a" style="animation-delay:{T_ACTIVITY + 0.25 + i*0.07:.2f}s" '
             f'x="{sx}" y="{yy}" fill="{MUTED}" font-family="{SANS}" font-size="12">{esc_text(k)}</text>'
+            f'<text class="a" style="animation-delay:{T_ACTIVITY + 0.3 + i*0.07:.2f}s" '
+            f'x="{sx}" y="{yy + 18}" fill="{TEXT}" font-family="{SANS}" font-size="16" '
+            f'font-weight="700">{esc_text(v)}</text>'
         )
-        parts.append(
-            f'<text class="in" style="animation-delay:{T_ACTIVITY + 0.35 + i*0.08:.2f}s" '
-            f'x="{sx}" y="{yy + 18}" fill="{TEXT}" font-family="{SANS}" font-size="16" font-weight="700">'
-            f"{esc_text(v)}</text>"
-        )
-    parts.append("</svg>")
-    return "\n".join(parts)
+    return card_shell(W, H, "Monthly contributions", style, "\n".join(parts))
 
 
-def render_tile(kind: str, title: str, metric: str, blurb: str, accent: str, delay: float) -> str:
-    W, H = 270, 160
-    css = motion_css(
-        f"@keyframes swing {{ 0% {{ opacity:0; transform:translateY(28px) rotate(-2deg); }} "
-        f"70% {{ opacity:1; transform:translateY(-4px) rotate(.4deg); }} "
-        f"100% {{ opacity:1; transform:translateY(0) rotate(0); }} }} "
-        f"@keyframes pulse {{ 0% {{ opacity:.35; r:10; }} 100% {{ opacity:0; r:28; }} }} "
-        f".tile {{ opacity:0; animation:swing .7s cubic-bezier(.2,.8,.2,1) both; animation-delay:{delay:.2f}s; }} "
-        f".ring {{ animation:pulse 2.4s ease-out {delay+0.8:.2f}s infinite; }} "
-        f"@keyframes nudge {{ 0%,100% {{ transform:translateX(0); }} 50% {{ transform:translateX(3px); }} }} "
-        f".arrow {{ animation:nudge 1.6s ease-in-out {delay+1.2:.2f}s infinite; }}"
+def render_tile(title: str, metric: str, blurb: str, accent: str, delay: float) -> str:
+    W, H = 270, 150
+    style = css(
+        "@keyframes swing{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}"
+        f".tile{{opacity:0;animation:swing .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:{delay:.2f}s}}"
+        "@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}"
+        f".arrow{{animation:nudge 1.8s ease-in-out {delay+1.0:.2f}s infinite}}"
     )
-    # count-up via SMIL sets for numeric metrics when possible
-    count_nodes = ""
-    if metric.isdigit():
-        n = int(metric)
-        steps = min(18, max(1, n))
-        for i in range(steps + 1):
-            val = int(round(n * i / steps))
-            begin = delay + 0.35 + i * 0.04
-            end = begin + 0.04 if i < steps else begin + 10
-            op0, op1 = ("0", "1") if i == 0 else ("0", "1")
-            count_nodes += (
-                f'<text x="22" y="88" fill="{TEXT}" font-family="{SANS}" font-size="40" font-weight="800" '
-                f'letter-spacing="-0.04em" opacity="0">{val}'
-                f'<set attributeName="opacity" to="1" begin="{begin:.2f}s"/>'
-                f'<set attributeName="opacity" to="0" begin="{end:.2f}s"/>'
-                f"</text>"
-            )
-        # final frozen value
-        count_nodes += (
-            f'<text x="22" y="88" fill="{TEXT}" font-family="{SANS}" font-size="40" font-weight="800" '
-            f'letter-spacing="-0.04em" opacity="0">{n}'
-            f'<set attributeName="opacity" to="1" begin="{delay + 0.35 + steps * 0.04:.2f}s"/>'
-            f"</text>"
-        )
-        metric_text = count_nodes
-    else:
-        metric_text = (
-            f'<text class="tile" x="22" y="88" fill="{TEXT}" font-family="{SANS}" font-size="32" '
-            f'font-weight="800" letter-spacing="-0.03em">{esc_text(metric)}</text>'
-        )
-
-    return "\n".join([
+    body = f"""
+<g class="tile">
+  <rect width="{W}" height="{H}" rx="14" fill="{BG2}"/>
+  <rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{FRAME}"/>
+  <circle cx="{W-26}" cy="26" r="7" fill="{accent}"/>
+  <text x="22" y="34" fill="{MUTED}" font-family="{SANS}" font-size="11" font-weight="700"
+    letter-spacing=".16em">{esc_text(title.upper())}</text>
+  <text x="22" y="78" fill="{TEXT}" font-family="{SANS}" font-size="34" font-weight="800"
+    letter-spacing="-.03em">{esc_text(metric)}</text>
+  <text x="22" y="108" fill="{MUTED}" font-family="{SANS}" font-size="13">{esc_text(blurb)}</text>
+  <text class="arrow" x="22" y="132" fill="{accent}" font-family="{SANS}" font-size="13"
+    font-weight="600">Explore →</text>
+</g>
+"""
+    # outer shell already draws BG; tile fills itself — use transparent shell
+    return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="{esc(title)}">',
-        f"<defs><style>{css}</style></defs>",
-        f'<g class="tile">',
-        f'<rect width="{W}" height="{H}" rx="14" fill="{BG2}"/>',
-        f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{FRAME}"/>',
-        f'<circle cx="{W-28}" cy="28" r="10" fill="{accent}" opacity=".9"/>',
-        f'<circle class="ring" cx="{W-28}" cy="28" fill="none" stroke="{accent}" stroke-width="2"/>',
-        f'<text x="22" y="36" fill="{MUTED}" font-family="{SANS}" font-size="11" font-weight="700" '
-        f'letter-spacing="0.16em">{esc_text(title.upper())}</text>',
-        metric_text,
-        f'<text x="22" y="118" fill="{MUTED}" font-family="{SANS}" font-size="13">{esc_text(blurb)}</text>',
-        f'<text class="arrow" x="22" y="142" fill="{accent}" font-family="{SANS}" font-size="13" font-weight="600">'
-        f"Explore →</text>",
-        "</g></svg>",
-    ])
+        f'role="img" aria-label="{html.escape(title, True)}">'
+        f"<defs><style>{style}</style></defs>{body}</svg>"
+    )
 
 
 def render_repos() -> str:
@@ -399,34 +297,32 @@ def render_repos() -> str:
         ("cafe-highway", "private", "Cafe POS / ledger dashboard"),
         ("prashant-dev83", "public", "This profile README"),
     ]
-    W, H = 860, 52 + len(repos) * 44
-    css = motion_css(
-        f"@keyframes slide {{ from {{ opacity:0; transform:translateX(-10px); }} "
-        f"to {{ opacity:1; transform:translateX(0); }} }} "
-        f".row {{ opacity:0; animation:slide .4s ease both; }}"
+    W, H = 860, 48 + len(repos) * 42 + 16
+    style = css(
+        "@keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}"
+        f".row{{opacity:0;animation:slide .4s ease both}}"
+        f".a{{opacity:0;animation:slide .4s ease both}}"
     )
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="Featured repositories">',
-        f"<defs><style>{css}</style></defs>",
-        f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>',
-        f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{FRAME}"/>',
-        f'<text x="28" y="30" fill="{MUTED}" font-family="{SANS}" font-size="13" font-weight="600" '
-        f'letter-spacing="0.12em">WHAT I\'M CODING</text>',
+        f'<text class="a" style="animation-delay:{T_REPOS:.2f}s" x="40" y="30" fill="{MUTED}" '
+        f'font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".14em">WHAT I\'M CODING</text>',
     ]
     for i, (name, vis, desc) in enumerate(repos):
-        y = 52 + i * 44
-        delay = T_REPOS + i * 0.1
+        y = 58 + i * 42
+        delay = T_REPOS + 0.1 + i * 0.08
+        # row separator
+        if i:
+            parts.append(
+                f'<line x1="40" y1="{y - 18}" x2="{W-40}" y2="{y - 18}" stroke="{FRAME}" stroke-width="1"/>'
+            )
         parts.append(
             f'<g class="row" style="animation-delay:{delay:.2f}s">'
-            f'<text x="28" y="{y}" fill="{CYAN}" font-family="{MONO}" font-size="14">{esc_text(name)}</text>'
-            f'<text x="420" y="{y}" fill="{MUTED}" font-family="{SANS}" font-size="13">{esc_text(desc)}</text>'
-            f'<text x="{W-28}" y="{y}" fill="{MUTED}" font-family="{SANS}" font-size="12" text-anchor="end">'
-            f"{esc_text(vis)}</text>"
-            f"</g>"
+            f'<text x="40" y="{y}" fill="{CYAN}" font-family="{MONO}" font-size="14">{esc_text(name)}</text>'
+            f'<text x="400" y="{y}" fill="{MUTED}" font-family="{SANS}" font-size="13">{esc_text(desc)}</text>'
+            f'<text x="{W-40}" y="{y}" fill="{MUTED}" font-family="{SANS}" font-size="12" '
+            f'text-anchor="end">{esc_text(vis)}</text></g>'
         )
-    parts.append("</svg>")
-    return "\n".join(parts)
+    return card_shell(W, H, "Featured repositories", style, "\n".join(parts))
 
 
 def main() -> None:
@@ -434,18 +330,9 @@ def main() -> None:
     write("hero.svg", render_hero())
     write("graph.svg", render_graph(data))
     write("activity.svg", render_activity(data))
-    write(
-        "tile-automate.svg",
-        render_tile("automate", "Automate", "n8n", "Agents · workflows · ops", CYAN, T_TILES),
-    )
-    write(
-        "tile-build.svg",
-        render_tile("build", "Build", "Web", "Portfolios · POS · apps", GREEN, T_TILES + 0.15),
-    )
-    write(
-        "tile-ship.svg",
-        render_tile("ship", "Ship", "Live", "Clients in production", "#58a6ff", T_TILES + 0.3),
-    )
+    write("tile-automate.svg", render_tile("Automate", "n8n", "Agents · workflows · ops", CYAN, T_TILES))
+    write("tile-build.svg", render_tile("Build", "Web", "Portfolios · POS · apps", GREEN, T_TILES + 0.12))
+    write("tile-ship.svg", render_tile("Ship", "Live", "Clients in production", BLUE, T_TILES + 0.24))
     write("repos.svg", render_repos())
 
 

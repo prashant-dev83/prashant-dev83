@@ -1,9 +1,12 @@
-<!-- Animated SVG cards from scripts/render_readme_cards.py
-     (hero, graph, activity, tiles, repos). Daily refresh via
-     .github/workflows/update-profile-art.yml + data/contributions.json. -->
+<!-- Animated SVG cards: scripts/render_readme_cards.py
+     Portrait: prashant-ascii.svg. Daily data: data/contributions.json -->
 <div align="center">
 
 <img src="./cards/hero.svg" width="860" alt="Prashant Tilwani — AI Automation Expert and Full-Stack Software Developer" />
+
+<br/>
+
+<img src="./prashant-ascii.svg" width="420" alt="ASCII portrait of Prashant Tilwani" />
 
 <br/>
 
