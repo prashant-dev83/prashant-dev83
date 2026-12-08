@@ -8,7 +8,7 @@
       <img src="./cards/hero.svg" width="100%" alt="Prashant Tilwani — AI Automation Expert and Full-Stack Software Developer" />
     </td>
     <td valign="middle" width="45%">
-      <img src="./prashant-ascii.svg" width="100%" alt="ASCII portrait of Prashant Tilwani" />
+      <img src="./cards/portrait.svg" width="100%" alt="ASCII portrait of Prashant Tilwani" />
     </td>
   </tr>
 </table>

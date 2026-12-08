@@ -47,24 +47,16 @@ def write(name: str, svg: str) -> None:
     print("wrote", path)
 
 
-def css(block: str) -> str:
-    """Entrance motion without blank first frames.
-
-    Never use animation-fill-mode:both with opacity:0 — GitHub/img often freezes
-    the pre-animation keyframe and the card looks empty.
+def css(block: str = "") -> str:
+    """GitHub <img> SVG: avoid CSS transform on shapes/text — many clients
+    paint those elements blank. Prefer no motion, or opacity-only accents.
     """
     if STATIC:
-        return (
-            "*{animation:none!important}"
-            ".a,.cell,.bar,.tile,.row{opacity:1!important;transform:none!important}"
-        )
+        return "*{animation:none!important}"
+    # Keep cards fully painted; optional opacity pulse only.
     return (
-        # Visible by default; animation may enhance but must not hide content.
-        ".a,.cell,.bar,.tile,.row{opacity:1}"
-        + block
-        + "@media (prefers-reduced-motion:reduce){"
-        "*{animation:none!important}"
-        ".a,.cell,.bar,.tile,.row{opacity:1!important;transform:none!important}}"
+        block
+        + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
 
 
@@ -111,26 +103,20 @@ def card_shell(w: int, h: int, label: str, style: str, body: str) -> str:
 # ─── cards ───────────────────────────────────────────────────────────────────
 
 def render_hero() -> str:
-    # Text-only hero. Portrait stays the proven prashant-ascii.svg in README.
+    # Text-only hero. Portrait stays prashant-ascii.svg in README.
+    # No CSS transform on text — GitHub <img> often paints those blank.
     W, H = 860, 250
     style = css(
-        "@keyframes rise{from{transform:translateY(10px)}to{transform:none}}"
-        ".a{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}"
-        "@keyframes pulse{from{opacity:.4}to{opacity:1}}"
+        "@keyframes pulse{from{opacity:.45}to{opacity:1}}"
         ".dot{animation:pulse 1.4s ease-in-out infinite alternate}"
     )
     body = f"""
-<text class="a" style="animation-delay:{T_HERO:.2f}s" x="40" y="48" fill="{MUTED}"
-  font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".16em">PRASHANT @ GITHUB</text>
-<text class="a" style="animation-delay:{T_HERO+0.12:.2f}s" x="40" y="112" fill="{TEXT}"
-  font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-.035em">Prashant <tspan fill="{CYAN}">Tilwani</tspan></text>
-<text class="a" style="animation-delay:{T_HERO+0.28:.2f}s" x="40" y="152" fill="{INK}"
-  font-family="{SANS}" font-size="17">AI Automation Expert &amp; Full-Stack Software Developer</text>
-<text class="a" style="animation-delay:{T_HERO+0.4:.2f}s" x="40" y="182" fill="{MUTED}"
-  font-family="{SANS}" font-size="15">Building n8n pipelines, agents, and shipped web apps.</text>
+<text x="40" y="48" fill="{MUTED}" font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".16em">PRASHANT @ GITHUB</text>
+<text x="40" y="112" fill="{TEXT}" font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-.035em">Prashant <tspan fill="{CYAN}">Tilwani</tspan></text>
+<text x="40" y="152" fill="{INK}" font-family="{SANS}" font-size="17">AI Automation Expert &amp; Full-Stack Software Developer</text>
+<text x="40" y="182" fill="{MUTED}" font-family="{SANS}" font-size="15">Building n8n pipelines, agents, and shipped web apps.</text>
 <circle class="dot" cx="48" cy="218" r="4.5" fill="{GREEN}"/>
-<text class="a" style="animation-delay:{T_HERO+0.52:.2f}s" x="64" y="223" fill="{MUTED}"
-  font-family="{SANS}" font-size="14">Full-stack automation · Autoanyio</text>
+<text x="64" y="223" fill="{MUTED}" font-family="{SANS}" font-size="14">Full-stack automation · Autoanyio</text>
 """
     return card_shell(W, H, "Prashant Tilwani", style, body)
 
@@ -145,16 +131,11 @@ def render_graph(data: dict) -> str:
     # Center the grid inside a fixed 860 card
     PAD_L = max(40, int((W - art_w) / 2))
     PAD_T = 52
-    style = css(
-        "@keyframes pop{from{transform:translateY(-4px)}to{transform:none}}"
-        ".cell{animation:pop .32s cubic-bezier(.2,.8,.2,1) both}"
-        ".a{animation:pop .45s ease both}"
-    )
+    style = css()
     parts = [
-        f'<text class="a" style="animation-delay:{T_GRAPH:.2f}s" x="40" y="30" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".14em">CONTRIBUTIONS</text>',
-        f'<text class="a" style="animation-delay:{T_GRAPH+0.08:.2f}s" x="{W-40}" y="30" fill="{CYAN}" '
-        f'font-family="{SANS}" font-size="13" text-anchor="end">'
+        f'<text x="40" y="30" fill="{MUTED}" font-family="{SANS}" font-size="12" font-weight="700" '
+        f'letter-spacing=".14em">CONTRIBUTIONS</text>',
+        f'<text x="{W-40}" y="30" fill="{CYAN}" font-family="{SANS}" font-size="13" text-anchor="end">'
         f'{data["total_contributions"]} in the last year</text>',
     ]
     for ri, lab in enumerate(["", "Mon", "", "Wed", "", "Fri", ""]):
@@ -171,10 +152,8 @@ def render_graph(data: dict) -> str:
             _d, _c, level = cell
             x = PAD_L + ci * STEP
             y = PAD_T + ri * STEP
-            delay = T_GRAPH + 0.15 + ci * 0.01 + ri * 0.006
             parts.append(
-                f'<rect class="cell" style="animation-delay:{delay:.3f}s" x="{x}" y="{y}" '
-                f'width="{CELL}" height="{CELL}" rx="2" fill="{GRAPH[level]}"/>'
+                f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{GRAPH[level]}"/>'
             )
     # legend
     lx = W - 40 - 5 * (CELL + 3) - 70
@@ -207,17 +186,10 @@ def render_activity(data: dict) -> str:
     n = max(1, len(months))
     gap = 7
     bar_w = (chart_w - gap * (n - 1)) / n
-    style = css(
-        "@keyframes grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}"
-        "@keyframes rise{from{transform:translateY(8px)}to{transform:none}}"
-        ".bar{transform-box:fill-box;transform-origin:bottom;"
-        "animation:grow .55s cubic-bezier(.2,.8,.2,1) both}"
-        ".a{animation:rise .4s ease both}"
-    )
+    style = css()
     parts = [
-        f'<text class="a" style="animation-delay:{T_ACTIVITY:.2f}s" x="40" y="30" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".14em">MONTHLY</text>',
-        # baseline
+        f'<text x="40" y="30" fill="{MUTED}" font-family="{SANS}" font-size="12" font-weight="700" '
+        f'letter-spacing=".14em">MONTHLY</text>',
         f'<line x1="{chart_x}" y1="{chart_y + chart_h}" x2="{chart_x + chart_w}" '
         f'y2="{chart_y + chart_h}" stroke="{FRAME}" stroke-width="1"/>',
     ]
@@ -227,21 +199,17 @@ def render_activity(data: dict) -> str:
         x = chart_x + i * (bar_w + gap)
         y = chart_y + chart_h - h
         fill = CYAN if i == best_i and total > 0 else "#21262d"
-        delay = T_ACTIVITY + 0.12 + i * 0.04
         parts.append(
-            f'<rect class="bar" style="animation-delay:{delay:.2f}s" x="{x:.1f}" y="{y:.1f}" '
-            f'width="{bar_w:.1f}" height="{h:.1f}" rx="3" fill="{fill}"/>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{h:.1f}" rx="3" fill="{fill}"/>'
         )
         label = datetime.date.fromisoformat(m["month"] + "-01").strftime("%b")
-        # show first letter only to avoid clutter
         parts.append(
             f'<text x="{x + bar_w/2:.1f}" y="{chart_y + chart_h + 16}" fill="{MUTED}" '
             f'font-family="{MONO}" font-size="9" text-anchor="middle">{label[0]}</text>'
         )
         if i == best_i and total > 0:
             parts.append(
-                f'<text class="a" style="animation-delay:{T_ACTIVITY + 0.85:.2f}s" '
-                f'x="{x + bar_w/2:.1f}" y="{y - 8}" fill="{CYAN}" font-family="{SANS}" '
+                f'<text x="{x + bar_w/2:.1f}" y="{y - 8}" fill="{CYAN}" font-family="{SANS}" '
                 f'font-size="13" font-weight="700" text-anchor="middle">{total}</text>'
             )
 
@@ -255,10 +223,8 @@ def render_activity(data: dict) -> str:
     for i, (k, v) in enumerate(stats):
         yy = 56 + i * 36
         parts.append(
-            f'<text class="a" style="animation-delay:{T_ACTIVITY + 0.25 + i*0.07:.2f}s" '
-            f'x="{sx}" y="{yy}" fill="{MUTED}" font-family="{SANS}" font-size="12">{esc_text(k)}</text>'
-            f'<text class="a" style="animation-delay:{T_ACTIVITY + 0.3 + i*0.07:.2f}s" '
-            f'x="{sx}" y="{yy + 18}" fill="{TEXT}" font-family="{SANS}" font-size="16" '
+            f'<text x="{sx}" y="{yy}" fill="{MUTED}" font-family="{SANS}" font-size="12">{esc_text(k)}</text>'
+            f'<text x="{sx}" y="{yy + 18}" fill="{TEXT}" font-family="{SANS}" font-size="16" '
             f'font-weight="700">{esc_text(v)}</text>'
         )
     return card_shell(W, H, "Monthly contributions", style, "\n".join(parts))
@@ -266,14 +232,9 @@ def render_activity(data: dict) -> str:
 
 def render_tile(title: str, metric: str, blurb: str, accent: str, delay: float) -> str:
     W, H = 270, 150
-    style = css(
-        "@keyframes swing{0%{transform:translateY(14px)}100%{transform:none}}"
-        f".tile{{animation:swing .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:{delay:.2f}s}}"
-        "@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}"
-        f".arrow{{animation:nudge 1.8s ease-in-out {delay+1.0:.2f}s infinite}}"
-    )
+    style = css()
     body = f"""
-<g class="tile">
+<g>
   <rect width="{W}" height="{H}" rx="14" fill="{BG2}"/>
   <rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{FRAME}"/>
   <circle cx="{W-26}" cy="26" r="7" fill="{accent}"/>
@@ -282,7 +243,7 @@ def render_tile(title: str, metric: str, blurb: str, accent: str, delay: float) 
   <text x="22" y="78" fill="{TEXT}" font-family="{SANS}" font-size="34" font-weight="800"
     letter-spacing="-.03em">{esc_text(metric)}</text>
   <text x="22" y="108" fill="{MUTED}" font-family="{SANS}" font-size="13">{esc_text(blurb)}</text>
-  <text class="arrow" x="22" y="132" fill="{accent}" font-family="{SANS}" font-size="13"
+  <text x="22" y="132" fill="{accent}" font-family="{SANS}" font-size="13"
     font-weight="600">Explore →</text>
 </g>
 """
@@ -302,25 +263,19 @@ def render_repos() -> str:
         ("prashant-dev83", "public", "This profile README"),
     ]
     W, H = 860, 48 + len(repos) * 42 + 16
-    style = css(
-        "@keyframes slide{from{transform:translateX(-8px)}to{transform:none}}"
-        ".row{animation:slide .4s ease both}"
-        ".a{animation:slide .4s ease both}"
-    )
+    style = css()
     parts = [
-        f'<text class="a" style="animation-delay:{T_REPOS:.2f}s" x="40" y="30" fill="{MUTED}" '
-        f'font-family="{SANS}" font-size="12" font-weight="700" letter-spacing=".14em">WHAT I\'M CODING</text>',
+        f'<text x="40" y="30" fill="{MUTED}" font-family="{SANS}" font-size="12" font-weight="700" '
+        f'letter-spacing=".14em">WHAT I\'M CODING</text>',
     ]
     for i, (name, vis, desc) in enumerate(repos):
         y = 58 + i * 42
-        delay = T_REPOS + 0.1 + i * 0.08
-        # row separator
         if i:
             parts.append(
                 f'<line x1="40" y1="{y - 18}" x2="{W-40}" y2="{y - 18}" stroke="{FRAME}" stroke-width="1"/>'
             )
         parts.append(
-            f'<g class="row" style="animation-delay:{delay:.2f}s">'
+            f'<g>'
             f'<text x="40" y="{y}" fill="{CYAN}" font-family="{MONO}" font-size="14">{esc_text(name)}</text>'
             f'<text x="400" y="{y}" fill="{MUTED}" font-family="{SANS}" font-size="13">{esc_text(desc)}</text>'
             f'<text x="{W-40}" y="{y}" fill="{MUTED}" font-family="{SANS}" font-size="12" '

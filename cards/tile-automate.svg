@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="270" height="150" viewBox="0 0 270 150" role="img" aria-label="Automate"><defs><style>.a,.cell,.bar,.tile,.row{opacity:1}@keyframes swing{0%{transform:translateY(14px)}100%{transform:none}}.tile{animation:swing .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:2.40s}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}.arrow{animation:nudge 1.8s ease-in-out 3.40s infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}.a,.cell,.bar,.tile,.row{opacity:1!important;transform:none!important}}</style></defs>
-<g class="tile">
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="150" viewBox="0 0 270 150" role="img" aria-label="Automate"><defs><style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></defs>
+<g>
   <rect width="270" height="150" rx="14" fill="#111722"/>
   <rect x=".5" y=".5" width="269" height="149" rx="14" fill="none" stroke="#30363d"/>
   <circle cx="244" cy="26" r="7" fill="#22d3ee"/>
@@ -8,7 +8,7 @@
   <text x="22" y="78" fill="#e6edf3" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="34" font-weight="800"
     letter-spacing="-.03em">n8n</text>
   <text x="22" y="108" fill="#7d8590" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">Agents · workflows · ops</text>
-  <text class="arrow" x="22" y="132" fill="#22d3ee" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13"
+  <text x="22" y="132" fill="#22d3ee" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13"
     font-weight="600">Explore →</text>
 </g>
 </svg>
