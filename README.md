@@ -2,11 +2,16 @@
      Portrait: prashant-ascii.svg. Daily data: data/contributions.json -->
 <div align="center">
 
-<img src="./cards/hero.svg" width="860" alt="Prashant Tilwani — AI Automation Expert and Full-Stack Software Developer" />
-
-<br/>
-
-<img src="./prashant-ascii.svg" width="420" alt="ASCII portrait of Prashant Tilwani" />
+<table>
+  <tr>
+    <td valign="middle" width="55%">
+      <img src="./cards/hero.svg" width="100%" alt="Prashant Tilwani — AI Automation Expert and Full-Stack Software Developer" />
+    </td>
+    <td valign="middle" width="45%">
+      <img src="./prashant-ascii.svg" width="100%" alt="ASCII portrait of Prashant Tilwani" />
+    </td>
+  </tr>
+</table>
 
 <br/>
 

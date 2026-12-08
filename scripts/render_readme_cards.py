@@ -48,14 +48,20 @@ def write(name: str, svg: str) -> None:
 
 
 def css(block: str) -> str:
-    """Animations that end visible. STATIC / reduced-motion → final frame only."""
+    """Entrance motion without blank first frames.
+
+    Never use animation-fill-mode:both with opacity:0 — GitHub/img often freezes
+    the pre-animation keyframe and the card looks empty.
+    """
     if STATIC:
         return (
             "*{animation:none!important}"
             ".a,.cell,.bar,.tile,.row{opacity:1!important;transform:none!important}"
         )
     return (
-        block
+        # Visible by default; animation may enhance but must not hide content.
+        ".a,.cell,.bar,.tile,.row{opacity:1}"
+        + block
         + "@media (prefers-reduced-motion:reduce){"
         "*{animation:none!important}"
         ".a,.cell,.bar,.tile,.row{opacity:1!important;transform:none!important}}"
@@ -108,11 +114,10 @@ def render_hero() -> str:
     # Text-only hero. Portrait stays the proven prashant-ascii.svg in README.
     W, H = 860, 250
     style = css(
-        "@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}"
-        f".a{{opacity:0;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}}"
-        "@keyframes pulse{from{opacity:.35}to{opacity:1}}"
-        f".dot{{animation:pulse 1.4s ease-in-out infinite alternate}}"
-        # SMIL-free shine via moving gradient stop is flaky; use a soft underline instead
+        "@keyframes rise{from{transform:translateY(10px)}to{transform:none}}"
+        ".a{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}"
+        "@keyframes pulse{from{opacity:.4}to{opacity:1}}"
+        ".dot{animation:pulse 1.4s ease-in-out infinite alternate}"
     )
     body = f"""
 <text class="a" style="animation-delay:{T_HERO:.2f}s" x="40" y="48" fill="{MUTED}"
@@ -141,9 +146,9 @@ def render_graph(data: dict) -> str:
     PAD_L = max(40, int((W - art_w) / 2))
     PAD_T = 52
     style = css(
-        "@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}"
-        f".cell{{opacity:0;animation:pop .32s cubic-bezier(.2,.8,.2,1) both}}"
-        f".a{{opacity:0;animation:pop .45s ease both}}"
+        "@keyframes pop{from{transform:translateY(-4px)}to{transform:none}}"
+        ".cell{animation:pop .32s cubic-bezier(.2,.8,.2,1) both}"
+        ".a{animation:pop .45s ease both}"
     )
     parts = [
         f'<text class="a" style="animation-delay:{T_GRAPH:.2f}s" x="40" y="30" fill="{MUTED}" '
@@ -203,11 +208,11 @@ def render_activity(data: dict) -> str:
     gap = 7
     bar_w = (chart_w - gap * (n - 1)) / n
     style = css(
-        "@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
-        "@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}"
+        "@keyframes grow{from{transform:scaleY(.15)}to{transform:scaleY(1)}}"
+        "@keyframes rise{from{transform:translateY(8px)}to{transform:none}}"
         ".bar{transform-box:fill-box;transform-origin:bottom;"
-        f"transform:scaleY(0);animation:grow .55s cubic-bezier(.2,.8,.2,1) both}}"
-        f".a{{opacity:0;animation:rise .4s ease both}}"
+        "animation:grow .55s cubic-bezier(.2,.8,.2,1) both}"
+        ".a{animation:rise .4s ease both}"
     )
     parts = [
         f'<text class="a" style="animation-delay:{T_ACTIVITY:.2f}s" x="40" y="30" fill="{MUTED}" '
@@ -262,8 +267,8 @@ def render_activity(data: dict) -> str:
 def render_tile(title: str, metric: str, blurb: str, accent: str, delay: float) -> str:
     W, H = 270, 150
     style = css(
-        "@keyframes swing{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}"
-        f".tile{{opacity:0;animation:swing .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:{delay:.2f}s}}"
+        "@keyframes swing{0%{transform:translateY(14px)}100%{transform:none}}"
+        f".tile{{animation:swing .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:{delay:.2f}s}}"
         "@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}"
         f".arrow{{animation:nudge 1.8s ease-in-out {delay+1.0:.2f}s infinite}}"
     )
@@ -298,9 +303,9 @@ def render_repos() -> str:
     ]
     W, H = 860, 48 + len(repos) * 42 + 16
     style = css(
-        "@keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}"
-        f".row{{opacity:0;animation:slide .4s ease both}}"
-        f".a{{opacity:0;animation:slide .4s ease both}}"
+        "@keyframes slide{from{transform:translateX(-8px)}to{transform:none}}"
+        ".row{animation:slide .4s ease both}"
+        ".a{animation:slide .4s ease both}"
     )
     parts = [
         f'<text class="a" style="animation-delay:{T_REPOS:.2f}s" x="40" y="30" fill="{MUTED}" '
