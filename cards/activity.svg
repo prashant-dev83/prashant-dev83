@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="220" viewBox="0 0 860 220" role="img" aria-label="Monthly contributions and streak">
+<defs><style>@keyframes grow { from { transform:scaleY(0); } to { transform:scaleY(1); } } @keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } } .bar { transform-box:fill-box; transform-origin:bottom; transform:scaleY(0); animation:grow .55s cubic-bezier(.2,.8,.2,1) both; } .in { opacity:0; animation:rise .45s ease both; } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .in, .cell, .bar, .tile, .row, .line, .shine { opacity: 1 !important; transform: none !important; } }</style></defs>
+<rect width="860" height="220" rx="14" fill="#0d1117"/>
+<rect x=".5" y=".5" width="859" height="219" rx="14" fill="none" stroke="#30363d"/>
+<text class="in" style="animation-delay:2.60s" x="28" y="32" fill="#7d8590" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.12em">MONTHLY</text>
+<rect class="bar" style="animation-delay:2.75s" x="28.0" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="45.2" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">D</text>
+<rect class="bar" style="animation-delay:2.80s" x="68.5" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="85.7" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">J</text>
+<rect class="bar" style="animation-delay:2.85s" x="108.9" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="126.2" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">F</text>
+<rect class="bar" style="animation-delay:2.90s" x="149.4" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="166.6" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">M</text>
+<rect class="bar" style="animation-delay:2.95s" x="189.8" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="207.1" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">A</text>
+<rect class="bar" style="animation-delay:3.00s" x="230.3" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="247.5" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">M</text>
+<rect class="bar" style="animation-delay:3.05s" x="270.8" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="288.0" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">J</text>
+<rect class="bar" style="animation-delay:3.10s" x="311.2" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="328.5" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">J</text>
+<rect class="bar" style="animation-delay:3.15s" x="351.7" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="368.9" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">A</text>
+<rect class="bar" style="animation-delay:3.20s" x="392.2" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="409.4" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">S</text>
+<rect class="bar" style="animation-delay:3.25s" x="432.6" y="158.9" width="34.5" height="17.1" rx="3" fill="#21262d"/>
+<text x="449.8" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">O</text>
+<rect class="bar" style="animation-delay:3.30s" x="473.1" y="172.0" width="34.5" height="4.0" rx="3" fill="#21262d"/>
+<text x="490.3" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">N</text>
+<rect class="bar" style="animation-delay:3.35s" x="513.5" y="56.0" width="34.5" height="120.0" rx="3" fill="#22d3ee"/>
+<text x="530.8" y="192" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">D</text>
+<text class="in" style="animation-delay:3.50s" x="530.8" y="48.0" fill="#22d3ee" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">7</text>
+<text class="in" style="animation-delay:2.90s" x="580" y="58" fill="#7d8590" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Streak</text>
+<text class="in" style="animation-delay:2.95s" x="580" y="76" fill="#e6edf3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">1 day</text>
+<text class="in" style="animation-delay:2.98s" x="580" y="94" fill="#7d8590" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Longest</text>
+<text class="in" style="animation-delay:3.03s" x="580" y="112" fill="#e6edf3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">1 day</text>
+<text class="in" style="animation-delay:3.06s" x="580" y="130" fill="#7d8590" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Active days</text>
+<text class="in" style="animation-delay:3.11s" x="580" y="148" fill="#e6edf3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">2</text>
+<text class="in" style="animation-delay:3.14s" x="580" y="166" fill="#7d8590" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Busiest</text>
+<text class="in" style="animation-delay:3.19s" x="580" y="184" fill="#e6edf3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">7 on Dec 6, 2026</text>
+</svg>
