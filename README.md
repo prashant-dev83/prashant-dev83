@@ -1,14 +1,13 @@
-<!-- Animated SVG cards: scripts/render_readme_cards.py
-     Portrait: prashant-ascii.svg. Daily data: data/contributions.json -->
+<!-- Cards from scripts/render_readme_cards.py; portrait from make_static_portrait.py -->
 <div align="center">
 
 <table>
   <tr>
-    <td valign="middle" width="55%">
-      <img src="./cards/hero.svg" width="100%" alt="Prashant Tilwani — AI Automation Expert and Full-Stack Software Developer" />
-    </td>
-    <td valign="middle" width="45%">
+    <td valign="top" width="48%">
       <img src="./cards/portrait.svg" width="100%" alt="ASCII portrait of Prashant Tilwani" />
+    </td>
+    <td valign="top" width="52%">
+      <img src="./info-card.svg" width="100%" alt="Prashant Tilwani: AI Automation Expert and Full-Stack Software Developer at Autoanyio" />
     </td>
   </tr>
 </table>
